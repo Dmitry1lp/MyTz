@@ -1,5 +1,6 @@
 package com.practicum.mytz.feature_request.domain.interactor
 
+import com.practicum.mytz.core.database.entity.EmployeeCompletedReportEntity
 import com.practicum.mytz.core.request.domain.model.Request
 import com.practicum.mytz.core.request.domain.model.RequestStatus
 import com.practicum.mytz.feature_request.domain.filter.RequestFilter

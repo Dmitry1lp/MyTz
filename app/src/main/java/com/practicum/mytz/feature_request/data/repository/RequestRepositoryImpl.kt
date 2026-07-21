@@ -1,6 +1,7 @@
 package com.practicum.mytz.feature_request.data.repository
 
 import com.practicum.mytz.core.database.dao.RequestDao
+import com.practicum.mytz.core.database.entity.EmployeeCompletedReportEntity
 import com.practicum.mytz.core.request.domain.model.Request
 import com.practicum.mytz.core.request.domain.model.RequestStatus
 import com.practicum.mytz.feature_request.data.mapper.toDomain

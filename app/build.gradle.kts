@@ -62,6 +62,8 @@ dependencies {
 
     implementation(libs.kotlinx.coroutines.android)
 
+    implementation(libs.androidx.compose.foundation)
+
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
 

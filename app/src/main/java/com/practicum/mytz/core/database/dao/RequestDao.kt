@@ -5,6 +5,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
+import com.practicum.mytz.core.database.entity.EmployeeCompletedReportEntity
 import com.practicum.mytz.core.database.entity.RequestEntity
 import com.practicum.mytz.core.database.entity.StatusReportEntity
 import com.practicum.mytz.core.request.domain.model.RequestStatus
@@ -93,6 +94,9 @@ interface RequestDao {
     @Query(""" SELECT * FROM requests WHERE executorId = :executorId""")
     suspend fun getRequestsByExecutorBenchmark(executorId: Long): List<RequestEntity>
 
+    @Query(""" SELECT COUNT(*) FROM requests WHERE deadline < :today AND status != :doneStatus """)
+    suspend fun getOverdueRequestsCount(today: LocalDate, doneStatus: RequestStatus = RequestStatus.DONE): Int
+
     @Query("""
         SELECT requests.*
         FROM requests
@@ -127,4 +131,17 @@ interface RequestDao {
         limit: Int,
         offset: Int
     ): List<RequestEntity>
+
+    @Query("""
+        SELECT
+        employees.fullName AS fullName,
+        COUNT(requests.id) AS count
+        FROM requests
+        INNER JOIN employees
+        ON employees.id = requests.executorId
+        WHERE requests.status = :status
+        GROUP BY employees.fullName
+        ORDER BY count DESC
+        """)
+    fun getCompletedRequestsByEmployees(status: RequestStatus = RequestStatus.DONE): Flow<List<EmployeeCompletedReportEntity>>
 }

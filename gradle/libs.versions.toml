@@ -23,6 +23,7 @@ espressoCore = "3.7.0"
 [libraries]
 
 # Core
+androidx-compose-foundation = { module = "androidx.compose.foundation:foundation" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 
 # Activity

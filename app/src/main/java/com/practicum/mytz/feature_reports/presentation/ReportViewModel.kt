@@ -16,15 +16,40 @@ class ReportViewModel(
     val state: StateFlow<ReportState> = _state.asStateFlow()
 
     init {
-        loadReport()
+        loadStatusReport()
+        loadOverdueReport()
+        loadCompletedByEmployees()
     }
 
-    private fun loadReport() {
+    private fun loadStatusReport() {
         viewModelScope.launch {
             interactor.getStatusReport()
                 .collect { reports ->
                     _state.value =
                         _state.value.copy(statusReports = reports)
+                }
+        }
+    }
+
+    private fun loadOverdueReport() {
+        viewModelScope.launch {
+            _state.value =
+                _state.value.copy(
+                    overdueRequestsCount =
+                        interactor.getOverdueRequestsCount()
+                )
+        }
+    }
+
+    private fun loadCompletedByEmployees() {
+        viewModelScope.launch {
+            interactor
+                .getCompletedRequestsByEmployees()
+                .collect { report ->
+                    _state.value =
+                        _state.value.copy(
+                            completedByEmployees = report
+                        )
                 }
         }
     }
